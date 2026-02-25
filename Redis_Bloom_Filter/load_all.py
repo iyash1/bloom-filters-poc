@@ -3,9 +3,19 @@ import redis
 import psycopg2
 from dotenv import load_dotenv
 
+# ------------------------------------------------------
+# Load environment variables and initialize connections
+# ------------------------------------------------------
 load_dotenv()
+
+# ------------------------------------------------------
+# Redis connection
+# ------------------------------------------------------
 r = redis.Redis(host=os.getenv("REDIS_HOST"), port=os.getenv("REDIS_PORT"), decode_responses=True)
 
+# ------------------------------------------------------
+# PostgreSQL connection
+# ------------------------------------------------------
 conn = psycopg2.connect(
     dbname=os.getenv("POSTGRES_DB"),
     user=os.getenv("POSTGRES_USER"),
@@ -15,6 +25,9 @@ conn = psycopg2.connect(
 )
 cur = conn.cursor()
 
+# ------------------------------------------------------
+# Load users into Bloom filter from the database
+# ------------------------------------------------------
 cur.execute("SELECT id FROM users")
 users = cur.fetchall()
 
